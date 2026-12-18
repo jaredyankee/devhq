@@ -1,0 +1,9 @@
+{
+  "ownerName": "Your Name",
+  "tagline": "What I'm building right now",
+  "publicTitle": "Now building",
+  "links": [
+    { "label": "Website", "url": "https://example.com" },
+    { "label": "GitHub", "url": "https://github.com/your-username" }
+  ]
+}
