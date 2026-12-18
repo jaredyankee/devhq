@@ -4,32 +4,42 @@ import { clearToken, getToken } from './api';
 import { HqPage } from './HqPage';
 import { Login } from './Login';
 import { ResumePage } from './ResumePage';
+import { SetupPage } from './SetupPage';
+
+const path = window.location.pathname;
 
 export function App() {
   const [loggedIn, setLoggedIn] = useState(Boolean(getToken()));
-  const onResumePage = window.location.pathname.startsWith('/resume');
+  const onSetupPage = path.startsWith('/setup');
+  const onResumePage = path.startsWith('/resume');
 
-  if (!loggedIn) return <Login onLogin={() => setLoggedIn(true)} />;
+  // The setup guide holds no private data, so it's readable before logging in.
+  if (!loggedIn && !onSetupPage) return <Login onLogin={() => setLoggedIn(true)} />;
 
   const logOut = () => {
     clearToken();
     setLoggedIn(false);
   };
 
+  let content = <HqPage onUnauthorized={logOut} />;
+  if (onSetupPage) content = <SetupPage />;
+  else if (onResumePage) content = <ResumePage onUnauthorized={logOut} />;
+
   return (
     <div className="page">
       <header className="page-header">
         <div>
-          <h1>Dev HQ</h1>
+          <h1>{onSetupPage ? 'Set up Dev HQ' : 'Dev HQ'}</h1>
           <p className="muted">{config.tagline}</p>
         </div>
         <nav>
-          <a href="/" aria-current={!onResumePage ? 'page' : undefined}>Projects</a>
+          <a href="/" aria-current={!onSetupPage && !onResumePage ? 'page' : undefined}>Projects</a>
           <a href="/resume" aria-current={onResumePage ? 'page' : undefined}>Resume</a>
-          <button type="button" className="link" onClick={logOut}>Log out</button>
+          <a href="/setup" aria-current={onSetupPage ? 'page' : undefined}>Setup</a>
+          {loggedIn && <button type="button" className="link" onClick={logOut}>Log out</button>}
         </nav>
       </header>
-      {onResumePage ? <ResumePage onUnauthorized={logOut} /> : <HqPage onUnauthorized={logOut} />}
+      {content}
     </div>
   );
 }

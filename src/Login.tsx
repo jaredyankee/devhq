@@ -19,6 +19,9 @@ export function Login({ onLogin }: { onLogin: () => void }) {
       <button type="submit" className="primary" disabled={!token.trim()}>
         Log in
       </button>
+      <p className="muted">
+        New here? Read the <a href="/setup">installation guide</a>.
+      </p>
     </form>
   );
 }
