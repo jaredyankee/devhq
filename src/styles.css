@@ -471,3 +471,12 @@ main p {
   gap: 8px;
   font-size: 14px;
 }
+
+.setup .steps li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.setup .steps .code-block {
+  margin-top: 8px;
+}

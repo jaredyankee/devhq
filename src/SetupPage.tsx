@@ -11,6 +11,7 @@ export function SetupPage() {
   const token = fillToken && savedToken ? savedToken : TOKEN_PLACEHOLDER;
   const site = window.location.origin;
   const deployUrl = `https://app.netlify.com/start/deploy?repository=${config.sourceRepo}`;
+  const mcpJson = JSON.stringify({ mcpServers: { hq: { type: 'http', url: `${site}/api/mcp` } } }, null, 2);
 
   return (
     <main className="stack setup">
@@ -81,9 +82,32 @@ export function SetupPage() {
         </p>
       </Step>
 
+      <Step number={8} title="Use it in cloud sessions (optional)">
+        <p>
+          Steps 4 and 5 only cover Claude Code on your own computer. Cloud sessions (started from claude.ai/code or the
+          Claude app) run in a fresh container, so set each repo you use there up once:
+        </p>
+        <ol className="steps">
+          <li>
+            Save your token as a network secret on the cloud environment: open the environment menu in a session's title
+            bar, choose Edit, then add one under Network secrets for <code>{window.location.host}</code> with just the
+            token (no "Bearer"). Do this for each environment you use; the proxy adds the token to requests to your site,
+            so it never goes in the repo.
+          </li>
+          <li>
+            Commit this as <code>.mcp.json</code> at the root of the repo:
+            <CodeBlock code={mcpJson} />
+          </li>
+          <li>
+            Paste the rules from step 5 into the repo's <code>CLAUDE.md</code>, since <code>~/.claude/CLAUDE.md</code>{' '}
+            isn't there in the cloud.
+          </li>
+          <li>Start a new session in that repo. MCP servers are only read when a session starts.</li>
+        </ol>
+      </Step>
+
       <p className="muted">
-        Using Claude in the browser or desktop app instead of Claude Code isn't supported yet. It needs a sign-in flow
-        that's still to come.
+        Chats on claude.ai, outside Claude Code, aren't supported yet. They need a sign-in flow that's still to come.
       </p>
     </main>
   );
