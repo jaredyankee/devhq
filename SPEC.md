@@ -90,6 +90,15 @@ interface Event {
 - **Idea → project:** the first `commit` event, or a repo link being set, flips `stage` to `project`.
 - New projects start with `visibility: 'hidden'`.
 
+## Additions: progress and resume
+
+Added after the first draft, to help with picking work back up and tracking what got done.
+
+- **Milestones:** each project has a short checklist, `milestones: { title, done, doneAt? }[]`. Claude sends the whole list through `update_project`. The server keeps the first `doneAt` and logs a `milestone` event when one is completed.
+- **Metrics:** a few named numbers per project, `metrics: { label, value }[]` (for example "tests: 142"). Set through `update_project` or `end_work`.
+- **Resume:** the owner's resume (for example a CV master dump) is stored privately in Blobs at `resume/document.json`, never in git. Claude can read it with `get_resume` and suggest new bullets with `propose_accomplishment`. Proposals wait in `resume/accomplishments.json` until the owner accepts (optionally rewording) or rejects them on the dashboard. Claude can't edit the resume directly.
+- New event type: `milestone`.
+
 ## MCP tools
 
 There are six tools. None of them can change visibility; only the owner changes it, from the dashboard.
