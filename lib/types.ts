@@ -10,6 +10,9 @@ export type Visibility = (typeof VISIBILITIES)[number];
 export const EVENT_TYPES = ['start', 'end', 'commit', 'pr_opened', 'pr_merged', 'deploy', 'milestone', 'note'] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
 
+/** Event types Claude logs directly; `start` and `end` come from start_work and end_work. */
+export const LOGGABLE_EVENT_TYPES = ['commit', 'pr_opened', 'pr_merged', 'deploy', 'milestone', 'note'] as const;
+
 export type Stage = 'idea' | 'project';
 
 export interface Links {

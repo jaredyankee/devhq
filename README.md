@@ -6,11 +6,24 @@ Each person deploys their own copy. Your data stays in your own Netlify site.
 
 > Work in progress. See [SPEC.md](SPEC.md) for the full design.
 
+## Connect Claude
+
+Dev HQ exposes an MCP server at `/api/mcp`, protected by the `HQ_TOKEN` environment variable you set on your Netlify site.
+
+1. Add the server to Claude Code:
+
+   ```bash
+   claude mcp add --transport http hq https://<your-site>.netlify.app/api/mcp --header "Authorization: Bearer <your HQ_TOKEN>"
+   ```
+
+2. Paste [protocol/HQ.md](protocol/HQ.md) into `~/.claude/CLAUDE.md`. It tells Claude when to report and what to write, in every project.
+
 ## Development
 
 ```bash
 npm install
-npm test          # unit tests for the status rules and storage
+npm test          # unit tests, plus an MCP client talking to the server
+npm run dev       # local site and functions (needs the Netlify CLI)
 npm run build     # type-check and build the frontend
 ```
 
@@ -18,6 +31,8 @@ npm run build     # type-check and build the frontend
 
 | Path | What lives there |
 | --- | --- |
+| `netlify/functions/` | Server endpoints, including the MCP server |
+| `protocol/HQ.md` | Reporting rules for Claude, pasted into `~/.claude/CLAUDE.md` |
 | `lib/` | Data model, status rules and storage, shared by every server function |
 | `src/` | The React frontend |
 | `test/` | Unit tests |

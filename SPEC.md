@@ -101,7 +101,7 @@ Added after the first draft, to help with picking work back up and tracking what
 
 ## MCP tools
 
-There are six tools. None of them can change visibility; only the owner changes it, from the dashboard.
+There are six project tools, plus two resume tools described above. None of them can change visibility; only the owner changes it, from the dashboard.
 
 | Tool | Inputs | Does |
 | --- | --- | --- |
@@ -220,4 +220,4 @@ Build it in six steps, and run it on one real project before building the public
 
 - **claude.ai custom connectors:** do they accept a static Bearer header, or do they need OAuth? If it’s OAuth, add a minimal single-user OAuth flow, or make app chats a v2 feature.
 - **Session links:** Claude Code may not know its own session URL. Keep `sessionUrl` optional and add it by hand on the card if needed.
-- **Stateless MCP on Netlify Functions:** check which SDK version supports Streamable HTTP without a long-lived connection.
+- **Stateless MCP on Netlify Functions:** resolved. `@modelcontextprotocol/sdk` 1.32 ships `WebStandardStreamableHTTPServerTransport`, which runs stateless with JSON responses inside a Netlify Function.
