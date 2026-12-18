@@ -83,7 +83,7 @@ export function createMcpServer(hq: Hq): McpServer {
         status: z
           .enum(END_STATUSES)
           .describe(
-            'needs_decision: you asked a question. in_review: a PR awaits the user. paused: work stopped, next steps known. clean: nothing open.',
+            'needs_decision: you asked a question. in_review: a PR awaits the user. paused: work stopped, next steps known. clean: nothing open; send an empty nextSteps and no waitingOn, or it is stored as paused.',
           ),
         summary: z.string().describe('One line shown on the collapsed card.'),
         resume: z.string().describe('2-3 lines on exactly where things stand.'),
