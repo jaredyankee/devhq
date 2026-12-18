@@ -18,6 +18,13 @@ Dev HQ exposes an MCP server at `/api/mcp`, protected by the `HQ_TOKEN` environm
 
 2. Paste [protocol/HQ.md](protocol/HQ.md) into `~/.claude/CLAUDE.md`. It tells Claude when to report and what to write, in every project.
 
+## Using the dashboard
+
+Open your site and log in with your `HQ_TOKEN`.
+
+- **Projects** (`/`): what needs you, every project's status, and for each one where it left off, next steps, milestones, metrics and recent activity. The visibility selector controls what the public page will show.
+- **Resume** (`/resume`): paste your resume once. Claude proposes new bullets as you work; accept (after editing, if you like) or reject them, then copy the accepted ones as Markdown.
+
 ## Development
 
 ```bash
@@ -34,6 +41,6 @@ npm run build     # type-check and build the frontend
 | `netlify/functions/` | Server endpoints, including the MCP server |
 | `protocol/HQ.md` | Reporting rules for Claude, pasted into `~/.claude/CLAUDE.md` |
 | `lib/` | Data model, status rules and storage, shared by every server function |
-| `src/` | The React frontend |
+| `src/` | The React frontend: the private HQ and resume pages |
 | `test/` | Unit tests |
 | `hq.config.json` | Your name, tagline and links. Nothing personal is hardcoded elsewhere. |
