@@ -166,7 +166,7 @@ You report project status to Dev HQ through the `hq` MCP tools.
   - needs_decision: you asked a question → put it in `waitingOn`
   - in_review: a PR awaits the user → PR title/number in `waitingOn`
   - paused: work stopped, next steps known
-  - clean: nothing open and no next step decided
+  - clean: nothing open and no next step decided (empty `nextSteps`, no `waitingOn`, or it is stored as paused)
   - `resume`: 2–3 lines on exactly where things stand
   - `public`: `blurb` (what the project is) + `now` (what's happening), non-sensitive
 - Public fields never contain: client or company names, people, file paths,
