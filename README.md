@@ -47,4 +47,5 @@ npm run build     # type-check and build the frontend
 | `lib/` | Data model, status rules and storage, shared by every server function |
 | `src/` | The React frontend: the private HQ and resume pages |
 | `test/` | Unit tests |
+| `.mcp.json`, `CLAUDE.md` | Let this repo report its own progress to the author's Dev HQ. Point `.mcp.json` at your site, or delete it, in your copy. |
 | `hq.config.json` | Your name, tagline and links. Nothing personal is hardcoded elsewhere. |

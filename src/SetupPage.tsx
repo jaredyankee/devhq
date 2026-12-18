@@ -42,7 +42,8 @@ export function SetupPage() {
       <Step number={3} title="Make it yours">
         <p>
           In your copy of the repo, edit <code>hq.config.json</code> with your name, tagline and links, then push. The
-          site redeploys on its own.
+          site redeploys on its own. Also change the address in <code>.mcp.json</code> to your own site, or delete the
+          file: it points at the original author's Dev HQ.
         </p>
       </Step>
 
