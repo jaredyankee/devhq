@@ -7,6 +7,10 @@ export type EndStatus = (typeof END_STATUSES)[number];
 export const VISIBILITIES = ['hidden', 'washed', 'shown'] as const;
 export type Visibility = (typeof VISIBILITIES)[number];
 
+/** Accent colors a project can use on the dashboard. The hex values live in src/format.ts. */
+export const PROJECT_COLORS = ['blue', 'indigo', 'violet', 'pink', 'red', 'orange', 'amber', 'green', 'teal', 'slate'] as const;
+export type ProjectColor = (typeof PROJECT_COLORS)[number];
+
 export const EVENT_TYPES = ['start', 'end', 'commit', 'pr_opened', 'pr_merged', 'deploy', 'milestone', 'note'] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
 
@@ -41,6 +45,8 @@ export interface PublicFields {
 export interface Project {
   id: string;
   name: string;
+  /** Unset until Claude or the owner picks one; the dashboard then falls back to a color derived from the id. */
+  color?: ProjectColor;
   stage: Stage;
   status: Status;
   summary: string;

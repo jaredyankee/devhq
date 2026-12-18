@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { STATUSES } from '../lib/types';
 import { api, type ProjectWithEvents } from './api';
-import { STATUS_STYLE } from './format';
+import { COLOR_HEX, projectColor, STATUS_STYLE } from './format';
 import { ProjectCard } from './ProjectCard';
 import { useLoader } from './useLoader';
 
@@ -48,10 +48,18 @@ export function HqPage({ onUnauthorized }: { onUnauthorized: () => void }) {
         <section className="stack-small">
           <h2>Needs you</h2>
           {needsYou.map((project) => (
-            <button key={project.id} type="button" className="needs-you" onClick={() => openProject(project.id)}>
+            <button
+              key={project.id}
+              type="button"
+              className="needs-you"
+              style={{ '--accent': COLOR_HEX[projectColor(project)] } as CSSProperties}
+              onClick={() => openProject(project.id)}
+            >
               <strong>{project.name}</strong>
               <span className="muted grow">{project.waitingOn}</span>
-              <span style={{ color: STATUS_STYLE[project.status].color }}>{STATUS_STYLE[project.status].label}</span>
+              <span className="pill" style={{ background: STATUS_STYLE[project.status].background, color: STATUS_STYLE[project.status].color }}>
+                {STATUS_STYLE[project.status].label}
+              </span>
             </button>
           ))}
         </section>

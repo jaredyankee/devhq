@@ -8,6 +8,7 @@ import type {
   Links,
   Metric,
   Project,
+  ProjectColor,
   PublicFields,
   ResumeDocument,
   Stage,
@@ -50,6 +51,7 @@ export interface EndWorkInput {
 export interface UpdateProjectInput {
   project: string;
   name?: string;
+  color?: ProjectColor;
   links?: Links;
   stage?: Stage;
   milestones?: { title: string; done: boolean }[];
@@ -155,6 +157,7 @@ export class Hq {
     const now = new Date().toISOString();
 
     if (input.name?.trim()) project.name = input.name.trim();
+    if (input.color) project.color = input.color;
     if (input.links) project.links = { ...project.links, ...input.links };
     if (input.stage) project.stage = input.stage;
     if (input.metrics) project.metrics = input.metrics;
@@ -183,6 +186,14 @@ export class Hq {
     const project = await this.getProject(id);
     project.visibility = visibility;
     if (publicFields) project.public = { ...project.public, ...publicFields };
+    await this.saveProject(project);
+    return project;
+  }
+
+  /** Dashboard: the owner picks a card color. Claude sets it through update_project. */
+  async setColor(id: string, color: ProjectColor): Promise<Project> {
+    const project = await this.getProject(id);
+    project.color = color;
     await this.saveProject(project);
     return project;
   }

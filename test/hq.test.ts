@@ -70,6 +70,13 @@ describe('log_event', () => {
 });
 
 describe('update_project', () => {
+  it('sets the project color', async () => {
+    await hq.startWork({ project: 'seyona', summary: 'Work' });
+    expect((await hq.getProject('seyona')).color).toBeUndefined();
+    const project = await hq.updateProject({ project: 'seyona', color: 'teal' });
+    expect(project.color).toBe('teal');
+  });
+
   it('promotes an idea when a repo link is set', async () => {
     await hq.startWork({ project: 'seyona', summary: 'Work' });
     const project = await hq.updateProject({ project: 'seyona', links: { repo: 'https://github.com/a/seyona' } });

@@ -1,4 +1,4 @@
-import type { Accomplishment, HqEvent, Project, ResumeDocument, Visibility } from '../lib/types';
+import type { Accomplishment, HqEvent, Project, ProjectColor, ResumeDocument, Visibility } from '../lib/types';
 
 export type ProjectWithEvents = Project & { events: HqEvent[] };
 
@@ -26,6 +26,9 @@ export const api = {
 
   setVisibility: (id: string, visibility: Visibility) =>
     request<Project>('/api/projects', { method: 'PATCH', body: JSON.stringify({ id, visibility }) }),
+
+  setColor: (id: string, color: ProjectColor) =>
+    request<Project>('/api/projects', { method: 'PATCH', body: JSON.stringify({ id, color }) }),
 
   resume: () => request<{ document: ResumeDocument; accomplishments: Accomplishment[] }>('/api/resume'),
 
