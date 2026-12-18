@@ -4,7 +4,7 @@ import { Hq } from '../../lib/hq.js';
 import { handle, json } from '../../lib/http.js';
 import { RuleError } from '../../lib/rules.js';
 import { createBlobStore } from '../../lib/storage.js';
-import { VISIBILITIES, type Visibility } from '../../lib/types.js';
+import { PROJECT_COLORS, VISIBILITIES, type ProjectColor, type Visibility } from '../../lib/types.js';
 
 const RECENT_EVENTS_PER_CARD = 5;
 
@@ -22,8 +22,12 @@ export default async (request: Request) => {
     }
 
     if (request.method === 'PATCH') {
-      const { id, visibility } = (await request.json()) as { id: string; visibility: Visibility };
-      if (!VISIBILITIES.includes(visibility)) throw new RuleError('Visibility must be hidden, washed or shown.');
+      const { id, visibility, color } = (await request.json()) as { id: string; visibility?: Visibility; color?: ProjectColor };
+      if (color !== undefined) {
+        if (!PROJECT_COLORS.includes(color)) throw new RuleError(`Color must be one of: ${PROJECT_COLORS.join(', ')}.`);
+        return json(await hq.setColor(id, color));
+      }
+      if (!visibility || !VISIBILITIES.includes(visibility)) throw new RuleError('Visibility must be hidden, washed or shown.');
       return json(await hq.setVisibility(id, visibility));
     }
 

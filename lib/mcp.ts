@@ -3,7 +3,7 @@ import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/
 import { z } from 'zod';
 import type { Hq } from './hq.js';
 import { RuleError } from './rules.js';
-import { END_STATUSES, LOGGABLE_EVENT_TYPES } from './types.js';
+import { END_STATUSES, LOGGABLE_EVENT_TYPES, PROJECT_COLORS } from './types.js';
 
 const projectId = z.string().describe('Project id: the repo folder name, or a short slug for non-repo work.');
 const metrics = z
@@ -45,7 +45,7 @@ export function createMcpServer(hq: Hq): McpServer {
   server.registerTool(
     'start_work',
     {
-      description: 'Mark a project as being worked on. Creates the project (hidden, as an idea) if it is new.',
+      description: 'Mark a project as being worked on. Creates the project (hidden, as an idea) if it is new. If the returned project has no color, pick one with update_project.',
       inputSchema: {
         project: projectId,
         summary: z.string().describe('One line: what this session is doing.'),
@@ -102,10 +102,14 @@ export function createMcpServer(hq: Hq): McpServer {
   server.registerTool(
     'update_project',
     {
-      description: 'Edit project metadata, links, milestones or metrics. Visibility can only be changed from the dashboard.',
+      description: 'Edit project metadata, color, links, milestones or metrics. Visibility can only be changed from the dashboard.',
       inputSchema: {
         project: projectId,
         name: z.string().optional(),
+        color: z
+          .enum(PROJECT_COLORS)
+          .optional()
+          .describe("The project's accent color on the dashboard. Pick one that suits the project when it has none; leave an existing color alone."),
         links: z
           .object({ repo: z.string().url().optional(), deploy: z.string().url().optional(), session: z.string().url().optional() })
           .optional(),
