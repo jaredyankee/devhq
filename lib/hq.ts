@@ -1,4 +1,4 @@
-import { mergeMilestones, resolveEndStatus, RuleError, shouldPromote, toProjectId } from './rules.js';
+import { decodeEscapes, mergeMilestones, resolveEndStatus, RuleError, shouldPromote, toProjectId } from './rules.js';
 import type { KeyValueStore } from './storage.js';
 import type {
   Accomplishment,
@@ -96,7 +96,8 @@ export class Hq {
     return { project, recentEvents };
   }
 
-  async startWork(input: StartWorkInput): Promise<Project> {
+  async startWork(rawInput: StartWorkInput): Promise<Project> {
+    const input = decodeEscapes(rawInput);
     const id = toProjectId(input.project);
     const now = new Date().toISOString();
     const existing = await this.store.get<Project>(projectKey(id));
@@ -128,14 +129,16 @@ export class Hq {
     return this.getProject(id);
   }
 
-  async logEvent(input: LogEventInput): Promise<Project> {
+  async logEvent(rawInput: LogEventInput): Promise<Project> {
+    const input = decodeEscapes(rawInput);
     const project = await this.getProject(input.project);
     if (shouldPromote(project, input.type)) project.stage = 'project';
     await this.appendEvent(project, input);
     return this.getProject(project.id);
   }
 
-  async endWork(input: EndWorkInput): Promise<Project> {
+  async endWork(rawInput: EndWorkInput): Promise<Project> {
+    const input = decodeEscapes(rawInput);
     const project = await this.getProject(input.project);
     const waitingOn = input.waitingOn?.trim() || undefined;
 
@@ -152,7 +155,8 @@ export class Hq {
     return this.getProject(project.id);
   }
 
-  async updateProject(input: UpdateProjectInput): Promise<Project> {
+  async updateProject(rawInput: UpdateProjectInput): Promise<Project> {
+    const input = decodeEscapes(rawInput);
     const project = await this.getProject(input.project);
     const now = new Date().toISOString();
 
@@ -210,7 +214,8 @@ export class Hq {
     return document;
   }
 
-  async proposeAccomplishment(input: ProposeAccomplishmentInput): Promise<Accomplishment> {
+  async proposeAccomplishment(rawInput: ProposeAccomplishmentInput): Promise<Accomplishment> {
+    const input = decodeEscapes(rawInput);
     const project = await this.getProject(input.project);
     const accomplishment: Accomplishment = {
       id: crypto.randomUUID(),

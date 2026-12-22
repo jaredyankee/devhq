@@ -1,3 +1,4 @@
+import { decodeEscapes } from '../lib/rules';
 import type { Accomplishment, HqEvent, Project, ProjectColor, ResumeDocument, Visibility } from '../lib/types';
 
 export type ProjectWithEvents = Project & { events: HqEvent[] };
@@ -22,7 +23,8 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 }
 
 export const api = {
-  projects: () => request<{ projects: ProjectWithEvents[] }>('/api/projects').then((body) => body.projects),
+  // Decoding here too fixes text that was stored before the server started cleaning it.
+  projects: () => request<{ projects: ProjectWithEvents[] }>('/api/projects').then((body) => decodeEscapes(body.projects)),
 
   setVisibility: (id: string, visibility: Visibility) =>
     request<Project>('/api/projects', { method: 'PATCH', body: JSON.stringify({ id, visibility }) }),

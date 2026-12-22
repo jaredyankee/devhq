@@ -16,6 +16,22 @@ export function toProjectId(input: string): string {
 }
 
 /**
+ * Turns literal escape sequences such as `\u2014` into the characters they
+ * stand for. Some clients escape a string twice, and the dashboard would
+ * otherwise show the backslash text instead of the dash.
+ */
+export function decodeEscapes<T>(value: T): T {
+  if (typeof value === 'string') {
+    return value.replace(/\\u([0-9a-fA-F]{4})/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16))) as T;
+  }
+  if (Array.isArray(value)) return value.map(decodeEscapes) as T;
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, decodeEscapes(item)])) as T;
+  }
+  return value;
+}
+
+/**
  * Decides which status to store when work ends.
  * `clean` means nothing is left to do, so it is downgraded to `paused`
  * whenever next steps or an open question remain.
