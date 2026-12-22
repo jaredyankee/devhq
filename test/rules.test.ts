@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isStale, mergeMilestones, resolveEndStatus, RuleError, shouldPromote, toProjectId } from '../lib/rules.js';
+import { decodeEscapes, isStale, mergeMilestones, resolveEndStatus, RuleError, shouldPromote, toProjectId } from '../lib/rules.js';
 import type { Project } from '../lib/types.js';
 
 function makeProject(overrides: Partial<Project> = {}): Project {
@@ -21,6 +21,17 @@ function makeProject(overrides: Partial<Project> = {}): Project {
     ...overrides,
   };
 }
+
+describe('decodeEscapes', () => {
+  it('turns literal unicode escapes into characters, in nested values too', () => {
+    expect(decodeEscapes('PR #6 \\u2014 Retarget')).toBe('PR #6 — Retarget');
+    expect(decodeEscapes({ steps: ['a \\u2192 b'], count: 2 })).toEqual({ steps: ['a → b'], count: 2 });
+  });
+
+  it('leaves ordinary text alone', () => {
+    expect(decodeEscapes('C:\\path — fine')).toBe('C:\\path — fine');
+  });
+});
 
 describe('resolveEndStatus', () => {
   it('keeps clean when nothing is left open', () => {
